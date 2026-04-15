@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alertas Críticas - WebSocket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        #estado {
+            margin: 20px;
+            font-size: 18px;
+        }
+
+        #alertas {
+            margin-top: 30px;
+        }
+
+        .alerta {
+            background: #ef4444;
+            padding: 15px;
+            margin: 10px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255,0,0,0.5);
+            animation: aparecer 0.3s ease-in-out;
+        }
+
+        @keyframes aparecer {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚨 Monitor de Alertas Críticas</h1>
+
+    <div id="estado">🔌 Conectando al WebSocket...</div>
+
+    <div id="alertas"></div>
+
+    <script>
+        const estado = document.getElementById("estado");
+        const contenedor = document.getElementById("alertas");
+
+        const wsUrl = "ws://127.0.0.1:8000/ws/alertas-criticas/";
+
+        console.log("Conectando a WebSocket:", wsUrl);
+        estado.textContent = `🔌 Conectando a ${wsUrl} ...`;
+
+        const socket = new WebSocket(wsUrl);
+
+        socket.onopen = () => {
+            console.log("WebSocket conectado");
+            estado.textContent = "✅ Conectado al servidor de alertas";
+            estado.style.color = "#22c55e";
+        };
+
+        socket.onmessage = (event) => {
+            console.log("WebSocket mensaje recibido raw:", event.data);
+            const data = JSON.parse(event.data);
+
+            console.log("ALERTA RECIBIDA:", data);
+
+            const alertaDiv = document.createElement("div");
+            alertaDiv.className = "alerta";
+
+            alertaDiv.innerHTML = `
+                <strong>🚨 ALERTA ${data.alerta}</strong><br>
+                🖥 Servidor: ${data.servidor}<br>
+                ⚠️ Motivo: ${data.motivo}
+            `;
+
+            contenedor.prepend(alertaDiv);
+        };
+
+        socket.onerror = (event) => {
+            estado.textContent = "❌ Error en la conexión WebSocket";
+            estado.style.color = "red";
+            console.error("WebSocket error:", event);
+        };
+
+        socket.onclose = (event) => {
+            console.log("WebSocket cerrado", event);
+            estado.textContent = `🔌 Conexión cerrada (${event.code})`;
+            estado.style.color = "orange";
+        };
+    </script>
+
+</body>
+</html>

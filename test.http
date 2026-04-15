@@ -1,0 +1,40 @@
+@token =  eyJhbGciOiJSUzI1NiIsImtpZCI6IjcwZmM5YzU0YjhiMjQyMWZmMTgyOTgxNTQyZmQ0NjRlOWJlYzM1NDUiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vbW90b3Jpb3QtNzg3NGQiLCJhdWQiOiJtb3RvcmlvdC03ODc0ZCIsImF1dGhfdGltZSI6MTc3NjI0ODExNSwidXNlcl9pZCI6ImtoSDFlSmNLckVmc1RzZnQ2OW1qRlR2Rm1QYTIiLCJzdWIiOiJraEgxZUpjS3JFZnNUc2Z0NjltakZUdkZtUGEyIiwiaWF0IjoxNzc2MjQ4MTE1LCJleHAiOjE3NzYyNTE3MTUsImVtYWlsIjoic2Vuc29yQGVtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJzZW5zb3JAZW1haWwuY29tIl19LCJzaWduX2luX3Byb3ZpZGVyIjoicGFzc3dvcmQifX0.J-ggLCA77ShZWBjUtvZxrZAky3uilOTtXZGxqUA3H_qFw8XT3jRPow7s7oZ3Ic9EOebr7x5GYm46QpgT_Aj6npMjuCrEIvMf1XgKE5yp-oeagFOeAAOlqgrT_HmX3qLSceyQVNWEAU7y6PUWsgrTV_wlVaHNtFO_HIWwqhEkB6PcynhvxHKheWB0nWpH-HBsZgfjOq4IvCXDjFoQdduFEVetqNOf3uMBcmEny3XLApod7tg8CMc3uhF5pTghWmszP_y3E_NiDMof5aQJ-WEN7WgLlGJsr_sg4n2YQMAq02swGPFOeG9RXQ_CS9bquy9J6au-9YR7ELUf9v0M0YOwTQ
+
+### REGISTRO
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+  "email": "sensor@email.com",
+  "password": "123456",
+  "role": "sensor"
+}
+
+### LOGIN
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+  "email": "sensor@email.com",
+  "password": "123456"
+}
+
+### INGESTA (sensor)
+POST http://127.0.0.1:8000/api/telemetria/ingesta/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_servidor": "SRV-01",
+  "cpu": 50,
+  "ram": 60,
+  "temperatura": 60
+}
+
+### ESTADO
+GET http://127.0.0.1:8000/api/telemetria/estado/
+Authorization: Bearer {{token}}
+
+### REPORTE
+GET http://127.0.0.1:8000/api/telemetria/reporte/SRV-01/
+Authorization: Bearer {{token}}
